@@ -1,66 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda de Sublimación</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SubliStudio | Tienda de Sublimación y Merchandising</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <header>
-        <h1>Tienda de Sublimación</h1>
-        <nav>
-            <!-- menú de navegación  -->
+    <!-- Franja promocional superior (Estilo TeePublic) -->
+    <div class="promo-bar">
+        <div class="container promo-content">
+            <span><strong>ENVÍO GRATIS</strong> en pedidos superiores a $120.000 COP · Estampado HD Epson L1800</span>
+            <a href="#personalizar" class="promo-link">Personaliza el tuyo →</a>
+        </div>
+    </div>
 
-        </nav>
+    <!-- Navegación principal oscura -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="#hero" class="brand">
+                SUBLI<span class="brand-accent">STUDIO</span>
+            </a>
+
+            <!-- Buscador integrado en el header (se conectará en app.js) -->
+            <div class="header-search">
+                <label for="search-input" class="sr-only">Buscar productos</label>
+                <input type="search" id="search-input" placeholder="Buscar mugs, camisetas, termos..."
+                    autocomplete="off" />
+            </div>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="#productos">Catálogo</a>
+                <a href="#personalizar">Personalizar</a>
+                <a href="#carrito" class="nav-cart">
+                    Carrito <span id="cart-count" class="badge">0</span>
+                </a>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <!-- piso principal de exhibición -->
-        <section id="hero">
-            <h2>Sublimación de alta calidad con con EPSON L1800</h2>
+        <!-- Hero oscuro de alto contraste -->
+        <section id="hero" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">Diseño Independiente · Sublimación Profesional</span>
+                    <h1>Estampa tus ideas en <span class="text-accent">productos que duran</span></h1>
+                    <p>
+                        Mugs mágicos, camisetas tacto algodón, termos y accesorios personalizados a todo color.
+                        Elige un artículo del catálogo o crea tu diseño a medida en segundos.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#productos" class="btn btn-primary">Explorar Catálogo</a>
+                        <a href="#personalizar" class="btn btn-outline-light">Crear Diseño Propio</a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta destacada tipo vitrina (Hero Showcase) -->
+                <aside class="hero-showcase" aria-label="Destacado de la semana">
+                    <span class="showcase-tag">Más Vendido</span>
+                    <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80"
+                        alt="Mug Mágico Personalizado 11oz" />
+                    <div class="showcase-info">
+                        <strong>Mug Mágico 11oz</strong>
+                        <span>Desde $25.000 COP</span>
+                    </div>
+                </aside>
+            </div>
         </section>
 
-        <!-- Catálogo de productos -->
-        <section id="productos">
-            <h2>Nuestros productos</h2>
+        <!-- Catálogo sobre lienzo CLARO (Protagonismo al producto) -->
+        <section id="productos" class="section section-light">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Catálogo de Productos</h2>
+                        <p class="section-subtitle">Filtra por categoría o agrega directamente a tu carrito.</p>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filtrar por categoría">
+                        <button type="button" class="filter-btn active" data-category="Todos">Todos</button>
+                        <button type="button" class="filter-btn" data-category="Mugs">Mugs</button>
+                        <button type="button" class="filter-btn" data-category="Camisetas">Camisetas</button>
+                        <button type="button" class="filter-btn" data-category="Termos">Termos</button>
+                        <button type="button" class="filter-btn" data-category="Accesorios">Accesorios</button>
+                    </div>
+                </div>
 
-            <article>
-                <img src="mug-magico.jpg" alt="Mug Mágico Personalizado 11oz">
-                <h3>Mug Mágico Sublimado</h3>
-                <p>Mug cerámico de 11oz. Revela la imagen con líquidos calientes.</p>
-                <p><strong>Precio:</strong> $25.000 COP</p>
-                <button type="button">Agregar al Carrito</button>
-            </article>
-            <article>
-                <img src="mug-dorado.jpg" alt="Mug dorado 11oz">
-                <h3>Mug Dorado Sublimado</h3>
-                <p>Mug cerámico de 11oz. Con brillos dorados en su asa.</p>
-                <p><strong>Precio:</strong> $28.000 COP</p>
-                <button type="button">Agregar al Carrito</button>
-            </article>
+                <!-- Contenedor dinámico para app.js -->
+                <div id="catalog-grid" class="catalog-grid">
+                    <article class="product-card">
+                        <div class="product-media">
+                            <span class="product-badge">Mugs</span>
+                            <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80"
+                                alt="Mug Mágico Sublimado 11oz" />
+                        </div>
+                        <div class="product-body">
+                            <h3>Mug Mágico Sublimado 11oz</h3>
+                            <p>Mug cerámico de 11oz sensible al calor. Revela la imagen con líquidos calientes.</p>
+                            <div class="product-footer">
+                                <strong class="price">$25.000 COP</strong>
+                                <button type="button" class="btn btn-primary btn-sm">Agregar</button>
+                            </div>
+                        </div>
+                    </article>
 
+                    <article class="product-card">
+                        <div class="product-media">
+                            <span class="product-badge">Mugs</span>
+                            <img src="https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=600&q=80"
+                                alt="Mug Dorado Sublimado 11oz" />
+                        </div>
+                        <div class="product-body">
+                            <h3>Mug Dorado Sublimado 11oz</h3>
+                            <p>Mug cerámico de 11oz con acabado metálico dorado en asa e interior.</p>
+                            <div class="product-footer">
+                                <strong class="price">$28.000 COP</strong>
+                                <button type="button" class="btn btn-primary btn-sm">Agregar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <!-- Sección de personalización -->
-        <section id="personalizar">
-            <h2>Personaliza tu producto</h2>
+        <!-- Banda OSCURA de estudio: Personalizador de producto -->
+        <section id="personalizar" class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">Taller de Estampado</span>
+                        <h2>Personaliza tu Producto</h2>
+                        <p class="section-subtitle">Configura texto, talla, color base y notas técnicas antes de
+                            llevarlo al carrito.</p>
+                    </div>
+                </div>
 
+                <form id="customizer-form" class="customizer-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="custom-product">Producto base</label>
+                            <select id="custom-product" name="productoId" required>
+                                <option value="">Selecciona un producto...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custom-text">Texto o frase a estampar</label>
+                            <input type="text" id="custom-text" name="textoEstampado"
+                                placeholder="Ej: Edición Limitada · Medellín 2026" maxlength="60" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custom-size">Talla / Capacidad</label>
+                            <select id="custom-size" name="talla">
+                                <option value="Estándar">Estándar / 11oz</option>
+                                <option value="S">Talla S</option>
+                                <option value="M">Talla M</option>
+                                <option value="L">Talla L</option>
+                                <option value="XL">Talla XL</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custom-color">Color base</label>
+                            <select id="custom-color" name="color">
+                                <option value="Blanco">Blanco</option>
+                                <option value="Negro Mágico">Negro Mágico</option>
+                                <option value="Dorado">Dorado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custom-notes">Notas de diseño o URL de imagen de referencia (opcional)</label>
+                        <textarea id="custom-notes" name="notas" rows="2"
+                            placeholder="Ej: Logo centrado en alta resolución, fondo transparente..."></textarea>
+                    </div>
+
+                    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+
+                    <button type="submit" class="btn btn-primary">
+                        Agregar Personalización al Carrito
+                    </button>
+                </form>
+            </div>
         </section>
 
-        <!-- Carrito de compras -->
-        <section id="carrito">
-            <h2>Tu Carrito</h2>
+        <!-- Carrito de compras sobre lienzo CLARO -->
+        <section id="carrito" class="section section-light">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Tu Carrito</h2>
+                        <p class="section-subtitle">Revisa tus productos, personalizaciones y total antes de confirmar.
+                        </p>
+                    </div>
+                    <button type="button" id="clear-cart-btn" class="btn btn-outline-dark btn-sm">
+                        Vaciar Carrito
+                    </button>
+                </div>
 
+                <div class="cart-layout">
+                    <div id="cart-items" class="cart-items">
+                        <p class="empty-state">Tu carrito está vacío. Agrega un producto del catálogo para comenzar.</p>
+                    </div>
+
+                    <aside class="cart-summary">
+                        <h3>Resumen del Pedido</h3>
+                        <div class="summary-row">
+                            <span>Artículos</span>
+                            <strong id="summary-count">0</strong>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total estimado</span>
+                            <strong id="summary-total">$0 COP</strong>
+                        </div>
+                        <button type="button" id="checkout-btn" class="btn btn-primary btn-full">
+                            Confirmar Pedido
+                        </button>
+                    </aside>
+                </div>
+            </div>
         </section>
-
-
     </main>
 
-    <footer>
-        <!-- contacto y derechos -->
+    <!-- Footer oscuro sólido -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="brand">SUBLI<span class="brand-accent">STUDIO</span></div>
+            <p>Proyecto Final Full Stack JS (ESTUD-IA / ESUMER / SAPIENCIA) · Medellín, Colombia</p>
+        </div>
     </footer>
+
+    <script src="app.js"></script>
 </body>
 
 </html>
