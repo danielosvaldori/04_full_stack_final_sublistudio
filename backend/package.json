@@ -1,0 +1,17 @@
+{
+  "name": "sublistudio-backend",
+  "version": "1.0.0",
+  "description": "API REST en Node.js + Express + Supabase para SubliStudio",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
