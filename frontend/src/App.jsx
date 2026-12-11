@@ -14,6 +14,7 @@ import {
 } from "./services/api";
 
 const CATEGORIES = ["Todos", "Mugs", "Camisetas", "Termos", "Accesorios"];
+const CART_STORAGE_KEY = "sublistudio_cart_react_v1";
 
 export default function App() {
   // Catálogo desde Supabase
@@ -30,7 +31,22 @@ export default function App() {
   // Estado interactivo de tienda
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [searchTerm, setSearchTerm] = useState("");
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Si el navegador restringe almacenamiento local, el carrito sigue operando en RAM
+    }
+  }, [cart]);
 
   async function loadProducts() {
     try {

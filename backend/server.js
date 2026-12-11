@@ -18,6 +18,23 @@ app.use(
 // Permite leer cuerpos JSON en peticiones POST y PATCH
 app.use(express.json());
 
+// === RUTA RAÍZ (Resumen público de la API) ===
+app.get("/", (req, res) => {
+    res.json({
+        service: "SubliStudio API REST",
+        status: "online",
+        endpoints: [
+            "GET /api/health",
+            "GET /api/productos",
+            "POST /api/productos",
+            "GET /api/pedidos",
+            "POST /api/pedidos",
+            "PATCH /api/pedidos/:id",
+            "DELETE /api/pedidos/:id",
+        ],
+    });
+});
+
 // === RUTA DE SALUD (Health Check) ===
 app.get("/api/health", (req, res) => {
     res.json({
